@@ -1,0 +1,53 @@
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: none; } }
+@keyframes flow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes ecg { from { stroke-dashoffset: 100; } to { stroke-dashoffset: -100; } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes counter-orbit { to { transform: rotate(-360deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(12deg); } }
+@keyframes beat { 0%, 30%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 45% { transform: scale(1.1); } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); } 100% { box-shadow: 0 0 0 16px rgba(244, 63, 94, 0); } }
+@keyframes shine { to { left: 130%; } }
+@keyframes grow { from { width: 0; } }
+@keyframes float-up { to { transform: translateY(-115vh) rotate(180deg); } }
+
+.page-anim > * { animation: rise 0.5s ease backwards; }
+.in-view { animation: rise 0.6s ease backwards; }
+.ecg { display: block; width: 100%; height: 56px; pointer-events: none; }
+.ecg path { fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-dasharray: 100; animation: ecg 4s linear infinite; }
+
+.hero { animation: flow 12s ease infinite; }
+.hero-copy > * { animation: slide-in 0.7s ease backwards; }
+.hero-copy > :nth-child(2) { animation-delay: 0.1s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.2s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.3s; }
+.orbit img { animation: beat 2.2s ease infinite; }
+.orbit-ring { animation: orbit 26s linear infinite; }
+.orbit-ring i { animation: counter-orbit 26s linear infinite; }
+.blob { animation: bob 9s ease-in-out infinite; }
+.pulse-ring { animation: ring 1.6s infinite; }
+.btn::after { content: ''; position: absolute; top: 0; left: -60%; width: 35%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent); transform: skewX(-20deg); }
+.btn:hover:not(:disabled)::after { animation: shine 0.7s ease; }
+.btn:active:not(:disabled) { transform: scale(0.95); }
+
+.ad-body { animation: slide-in 0.55s ease; }
+.ad-icon { animation: beat 2s ease infinite; }
+.page-hero-icon, .welcome-icon { animation: beat 2.6s ease infinite; }
+.value-panel { animation: pop 0.45s ease; }
+.owner-photo { animation: pop 0.8s ease backwards; }
+.float { animation: bob 5s ease-in-out infinite; }
+.float-1 { animation-delay: 0.8s; } .float-2 { animation-delay: 1.6s; } .float-3 { animation-delay: 2.4s; } .float-4 { animation-delay: 3.2s; }
+.beat-heart { animation: beat 1.3s ease infinite; }
+.splash-icon { animation: pop 0.6s ease, beat 1s ease 0.6s infinite; }
+.splash h2, .splash p { animation: rise 0.6s ease 0.25s backwards; }
+.splash-bar i { animation: grow 2.2s linear forwards; width: 100%; }
+.splash-plus { animation: float-up 2.6s linear forwards; }
+.bar i { animation: grow 1.1s ease; }
+.wa-float { animation: bob 3.5s ease-in-out infinite; }
+.modal { animation: pop 0.3s ease; }
+.toast { animation: rise 0.3s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
